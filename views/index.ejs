@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Poly Expense Tracker</title>
+</head>
+<body style="font-family: Arial, sans-serif; max-width: 600px; margin: 20px auto;">
+    <%- include('partials/navbar') %>
+    <h2>Daily Expenses List</h2>
+    <table border="1" cellpadding="10" cellspacing="0" style="width: 100%; text-align: left;">
+        <thead>
+            <tr>
+                <th>Expense Description</th>
+                <th>Amount ($)</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            <% if (expenses.length > 0) { %>
+                <% expenses.forEach(expense => { %>
+                    <tr>
+                        <td><%= expense.desc %></td>
+                        <td>$<%= expense.amount.toFixed(2) %></td>
+                        <td>
+                            <a href="/edit/<%= expense.id %>">
+                                <button>Edit</button>
+                            </a>
+                            <form action="/delete/<%= expense.id %>" method="POST" style="display:inline;">
+                                <button type="submit">Delete</button>
+                            </form>
+                        </td>
+                    </tr>
+                <% }) %>
+            <% } else { %>
+                <tr>
+                    <td colspan="3" style="text-align: center;">No expenses recorded yet.</td>
+                </tr>
+            <% } %>
+        </tbody>
+    </table>
+    <br>
+    <a href="/add"><button>+ Add New Expense</button></a>
+
+</body>
+</html>

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Poly Expense Tracker - Add Expense</title>
+</head>
+<body style="font-family: Arial, sans-serif; max-width: 600px; margin: 20px auto;">
+
+    <%- include('partials/navbar') %>
+
+    <h2>Log a New Expense</h2>
+
+    <form action="/add" method="POST">
+        <div style="margin-bottom: 10px;">
+            <label for="desc">Expense Description (What did you buy?):</label><br>
+            <input type="text" id="desc" name="desc" placeholder="e.g., Lunch" required>
+        </div>
+
+        <div style="margin-bottom: 20px;">
+            <label for="amount">Amount ($):</label><br>
+            <input type="number" id="amount" name="amount" step="0.01" placeholder="0.00" required>
+        </div>
+
+        <button type="submit">Submit Expense</button>
+        <a href="/"><button type="button">Cancel</button></a>
+    </form>
+
+</body>
+</html>
